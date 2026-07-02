@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroHub - Admin Dashboard</title>
+    <!-- Outfit Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <!-- Main Style sheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Custom Glassmorphic CSS overrides for Admin -->
+    <style>
+        body {
+            background-color: var(--bg-base);
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+        }
+
+        .admin-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .admin-header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--glow-indigo), var(--glow-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        .btn-home {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-home:hover {
+            background: var(--glow-indigo);
+            border-color: var(--glow-indigo);
+            box-shadow: var(--shadow-glow);
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+
+        .stat-card i {
+            font-size: 2rem;
+            color: var(--glow-indigo);
+            margin-bottom: 12px;
+        }
+
+        .stat-card h3 {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin: 0 0 8px 0;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-card p {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 0;
+            color: var(--text-main);
+        }
+
+        /* Section Tabs */
+        .admin-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--glow-indigo);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* Tables layout */
+        .table-container {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow-x: auto;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 16px 20px;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        /* Order status dropdowns & pills */
+        .status-pill {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .status-pending { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+        .status-confirmed { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+        .status-shipped { background: rgba(99, 102, 241, 0.2); color: #818cf8; }
+        .status-delivered { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .status-cancelled { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+        select.status-select {
+            background: var(--bg-base);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 10px;
+            border-radius: 6px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* Stock controller input */
+        .stock-input {
+            width: 70px;
+            background: var(--bg-base);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 8px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .btn-update {
+            background: var(--glow-indigo);
+            border: none;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-update:hover {
+            box-shadow: var(--shadow-glow);
+            opacity: 0.9;
+        }
+
+        .low-stock-alert {
+            border-color: rgba(239, 68, 68, 0.4) !important;
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.1) !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="admin-container">
+        <!-- Dashboard Header -->
+        <div class="admin-header">
+            <div>
+                <h1>Admin Dashboard Portal</h1>
+                <p style="color: var(--text-muted); margin: 5px 0 0 0;">ElectroHub Full-Stack Control Panel</p>
+            </div>
+            <a href="index.html" class="btn-home"><i class="fa fa-home"></i> Back to Store</a>
+        </div>
+
+        <!-- Dashboard Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fa fa-money"></i>
+                <h3>Total Sales</h3>
+                <p id="statTotalSales">₹0</p>
+            </div>
+            <div class="stat-card">
+                <i class="fa fa-shopping-bag"></i>
+                <h3>Total Orders</h3>
+                <p id="statTotalOrders">0</p>
+            </div>
+            <div class="stat-card">
+                <i class="fa fa-users"></i>
+                <h3>Registered Users</h3>
+                <p id="statTotalUsers">0</p>
+            </div>
+            <div class="stat-card" id="lowStockCard">
+                <i class="fa fa-exclamation-triangle"></i>
+                <h3>Low Stock Items</h3>
+                <p id="statLowStock">0</p>
+            </div>
+        </div>
+
+        <!-- Management Panel Selector -->
+        <div class="admin-tabs">
+            <button class="tab-btn active" onclick="switchTab('orders')"><i class="fa fa-truck"></i> Manage Orders</button>
+            <button class="tab-btn" onclick="switchTab('inventory')"><i class="fa fa-cubes"></i> Inventory & Stock</button>
+        </div>
+
+        <!-- Orders Panel -->
+        <div id="ordersPanel" class="tab-panel active">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order No</th>
+                            <th>Buyer Details</th>
+                            <th>Items Purchased</th>
+                            <th>Grand Total</th>
+                            <th>Purchase Date</th>
+                            <th>Tracking Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody">
+                        <tr>
+                            <td colspan="7" style="text-align: center; color: var(--text-muted);">Loading order logs...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Inventory Panel -->
+        <div id="inventoryPanel" class="tab-panel">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product ID</th>
+                            <th>Item Name</th>
+                            <th>Brand</th>
+                            <th>Price Rate</th>
+                            <th>Seeded SKU</th>
+                            <th>Active Stock</th>
+                            <th>Adjust Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryTableBody">
+                        <tr>
+                            <td colspan="7" style="text-align: center; color: var(--text-muted);">Loading catalog items...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Frontend Core Scripts -->
+    <script src="js/auth.js"></script>
+    <script>
+        const ADMIN_API_BASE = window.location.protocol === 'file:' ? 'http://localhost:5000/api/admin' : '/api/admin';
+        const PUBLIC_API_BASE = window.location.protocol === 'file:' ? 'http://localhost:5000/api' : '/api';
+
+        // Security check: restrict non-admins
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!auth.isAuthenticated() || auth.getCurrentUser().role !== 'admin') {
+                alert('Access denied. Administrator privileges required.');
+                window.location.href = 'index.html';
+                return;
+            }
+            loadStats();
+            loadOrders();
+            loadInventory();
+        });
+
+        // Tab Switcher
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+
+            const clickedBtn = Array.from(document.querySelectorAll('.tab-btn')).find(btn => 
+                btn.getAttribute('onclick').includes(tabName)
+            );
+            if (clickedBtn) clickedBtn.classList.add('active');
+
+            const targetPanel = document.getElementById(tabName + 'Panel');
+            if (targetPanel) targetPanel.classList.add('active');
+        }
+
+        // Fetch Stats
+        async function loadStats() {
+            try {
+                const res = await fetch(`${ADMIN_API_BASE}/stats`, {
+                    headers: { 'Authorization': `Bearer ${auth.token}` }
+                });
+                const data = await res.json();
+                if (data.success) {
+                    document.getElementById('statTotalSales').textContent = '₹' + data.stats.totalSales.toLocaleString();
+                    document.getElementById('statTotalOrders').textContent = data.stats.totalOrders;
+                    document.getElementById('statTotalUsers').textContent = data.stats.totalUsers;
+                    document.getElementById('statLowStock').textContent = data.stats.lowStockCount;
+
+                    // Add alert outline to card if low stock counts present
+                    if (data.stats.lowStockCount > 0) {
+                        document.getElementById('lowStockCard').classList.add('low-stock-alert');
+                    }
+                }
+            } catch (err) {
+                console.error('Error fetching admin stats:', err);
+            }
+        }
+
+        // Fetch Orders List
+        async function loadOrders() {
+            try {
+                const res = await fetch(`${ADMIN_API_BASE}/orders`, {
+                    headers: { 'Authorization': `Bearer ${auth.token}` }
+                });
+                const orders = await res.json();
+                const tbody = document.getElementById('ordersTableBody');
+                
+                if (orders.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted);">No orders found.</td></tr>`;
+                    return;
+                }
+
+                let html = '';
+                orders.forEach(order => {
+                    const itemsText = order.items.map(i => `${i.productName} (x${i.quantity})`).join(', ');
+                    const dateText = new Date(order.createdAt).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+                    const buyerName = order.user ? `${order.user.firstName} ${order.user.lastName}` : 'Guest';
+                    const buyerEmail = order.user ? order.user.email : 'N/A';
+
+                    html += `
+                        <tr>
+                            <td style="font-weight: 700; color: var(--glow-indigo);">#${order.orderNumber}</td>
+                            <td>
+                                <div><strong>${buyerName}</strong></div>
+                                <div style="font-size: 11px; color: var(--text-muted);">${buyerEmail}</div>
+                            </td>
+                            <td>${itemsText}</td>
+                            <td style="font-weight: 600;">₹${order.total.toLocaleString()}</td>
+                            <td>${dateText}</td>
+                            <td>
+                                <span class="status-pill status-${order.status}">${order.status}</span>
+                            </td>
+                            <td>
+                                <select class="status-select" onchange="updateOrderStatus(${order.id}, this.value)">
+                                    <option value="pending" ${order.status === 'pending' ? 'selected' : ''}>Pending</option>
+                                    <option value="confirmed" ${order.status === 'confirmed' ? 'selected' : ''}>Confirmed</option>
+                                    <option value="shipped" ${order.status === 'shipped' ? 'selected' : ''}>Shipped</option>
+                                    <option value="delivered" ${order.status === 'delivered' ? 'selected' : ''}>Delivered</option>
+                                    <option value="cancelled" ${order.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
+                                </select>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            } catch (err) {
+                console.error('Error fetching admin orders:', err);
+            }
+        }
+
+        // Fetch Inventory catalog
+        async function loadInventory() {
+            try {
+                const res = await fetch(`${PUBLIC_API_BASE}/products`);
+                const products = await res.json();
+                const tbody = document.getElementById('inventoryTableBody');
+
+                if (products.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted);">No products found.</td></tr>`;
+                    return;
+                }
+
+                let html = '';
+                products.forEach(prod => {
+                    const isLowStock = prod.stock < 25;
+                    const stockStyle = isLowStock ? 'color: #f87171; font-weight: 700;' : 'font-weight: 600;';
+
+                    html += `
+                        <tr>
+                            <td>#${prod.id}</td>
+                            <td style="font-weight: 600;">${prod.name}</td>
+                            <td>${prod.brand || 'Generic'}</td>
+                            <td>₹${prod.price.toLocaleString()}</td>
+                            <td style="font-family: monospace;">${prod.sku || 'N/A'}</td>
+                            <td style="${stockStyle}">${prod.stock} ${isLowStock ? '<i class="fa fa-warning" title="Low stock warning!"></i>' : ''}</td>
+                            <td>
+                                <div style="display: flex; gap: 8px;">
+                                    <input type="number" class="stock-input" id="stock-input-${prod.id}" value="${prod.stock}" min="0">
+                                    <button class="btn-update" onclick="updateStock(${prod.id})">Update</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            } catch (err) {
+                console.error('Error loading admin inventory:', err);
+            }
+        }
+
+        // Update Order Status Trigger
+        async function updateOrderStatus(orderId, newStatus) {
+            try {
+                const res = await fetch(`${ADMIN_API_BASE}/orders/${orderId}/status`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${auth.token}`
+                    },
+                    body: JSON.stringify({ status: newStatus })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert('Order tracking status updated successfully.');
+                    loadStats();
+                    loadOrders();
+                } else {
+                    alert('Failed to update status: ' + data.error);
+                }
+            } catch (err) {
+                console.error('Error updating order status:', err);
+            }
+        }
+
+        // Update Stock count Trigger
+        async function updateStock(productId) {
+            const stockInput = document.getElementById(`stock-input-${productId}`);
+            const newStockVal = stockInput.value.trim();
+
+            if (newStockVal === '' || isNaN(newStockVal) || parseInt(newStockVal) < 0) {
+                alert('Please enter a valid stock integer value.');
+                return;
+            }
+
+            try {
+                const res = await fetch(`${ADMIN_API_BASE}/products/${productId}/stock`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${auth.token}`
+                    },
+                    body: JSON.stringify({ stock: parseInt(newStockVal) })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert('Product stock successfully adjusted.');
+                    loadStats();
+                    loadInventory();
+                } else {
+                    alert('Failed to update stock: ' + data.error);
+                }
+            } catch (err) {
+                console.error('Error updating stock level:', err);
+            }
+        }
+    </script>
+</body>
+
+</html>

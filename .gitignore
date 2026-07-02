@@ -1,0 +1,18 @@
+# Dependency directories
+node_modules/
+backend/node_modules/
+
+# Local databases & logs
+*.sqlite
+backend/data/*.sqlite
+*.log
+backend/data/
+
+# Environment files
+.env
+backend/.env
+
+# Editor / System files
+.vscode/
+.DS_Store
+Thumbs.db

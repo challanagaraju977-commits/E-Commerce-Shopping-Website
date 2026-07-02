@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>ElectroHub - User Profile</title>
+    <style>
+        .profile-container {
+            padding: 40px 0;
+            min-height: calc(100vh - 200px);
+        }
+        
+        .profile-header {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            color: var(--text-primary, #f8fafc);
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            box-shadow: var(--shadow-premium);
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(99, 102, 241, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: var(--accent-primary, #6366f1);
+        }
+        
+        .profile-info h1 {
+            margin: 0;
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .profile-info p {
+            margin: 5px 0;
+            color: var(--text-secondary, #94a3b8);
+        }
+        
+        .profile-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            padding: 12px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-secondary, #94a3b8);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn.active {
+            background: var(--accent-gradient, linear-gradient(135deg, #6366f1 0%, #a855f7 100%));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            border-color: rgba(99, 102, 241, 0.4);
+            color: var(--text-primary, #f8fafc);
+        }
+        
+        .profile-section {
+            display: none;
+            background: var(--card-bg, rgba(255, 255, 255, 0.03));
+            border: 1px solid var(--card-border, rgba(255, 255, 255, 0.08));
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-premium);
+            color: var(--text-primary, #f8fafc);
+        }
+        
+        .profile-section.active {
+            display: block;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent-primary, #6366f1);
+            color: var(--text-primary, #f8fafc);
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            color: #94a3b8;
+            margin-bottom: 8px;
+        }
+        
+        .form-control {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            padding: 10px 15px;
+            color: #f8fafc;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent-primary, #6366f1);
+            color: #f8fafc;
+            box-shadow: 0 0 8px rgba(99, 102, 241, 0.4);
+        }
+        
+        .btn-save {
+            background: var(--accent-gradient, linear-gradient(135deg, #6366f1 0%, #a855f7 100%));
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+        
+        .btn-save:hover {
+            background: var(--accent-gradient-hover, linear-gradient(135deg, #4f46e5 0%, #9333ea 100%));
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+        }
+        
+        .order-card {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.01);
+            transition: all 0.3s;
+        }
+        
+        .order-card:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+            background: rgba(255, 255, 255, 0.03);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .order-info h5 {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+        
+        .order-status {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+        
+        .status-pending {
+            background: rgba(230, 162, 2, 0.15);
+            color: #ffc107;
+        }
+        
+        .status-processing {
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+        }
+        
+        .status-shipped {
+            background: rgba(6, 182, 212, 0.15);
+            color: #22d3ee;
+        }
+        
+        .status-delivered {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+        }
+        
+        .address-card {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.01);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .address-card:hover {
+            border-color: var(--accent-primary, #6366f1);
+            background: rgba(255, 255, 255, 0.03);
+        }
+        
+        .address-default {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--accent-primary, #6366f1);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .address-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+        }
+        
+        .btn-edit {
+            background: var(--accent-primary, #6366f1);
+            color: white;
+        }
+        .btn-edit:hover {
+            background: #4f46e5;
+        }
+        
+        .btn-delete {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+        .btn-delete:hover {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .review-card {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.01);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+        
+        .review-product {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .review-rating {
+            color: #ffc107;
+        }
+        
+        .review-date {
+            color: #999;
+            font-size: 12px;
+        }
+        
+        .review-text {
+            color: #666;
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">
+                    <img src="images/logo.png" style="height:60px;" alt="logo">
+                </div>
+                <nav>
+                    <ul id="menu-items">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index2.html">Products</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="profile.html" style="color: #667eea;">Profile</a></li>
+                    </ul>
+                </nav>
+                <img src="images/cart.png" alt="cart" width="30px" height="30px" class="cart-img">
+                <img src="images/menu.png" alt="menu" width="30px" height="30px" class="menu-icon">
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Content -->
+    <div class="small-container profile-container">
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <i class="fa fa-user"></i>
+            </div>
+            <div class="profile-info">
+                <h1>Rajesh Kumar</h1>
+                <p><i class="fa fa-envelope"></i> rajesh.kumar@email.com</p>
+                <p><i class="fa fa-phone"></i> +91 98765 43210</p>
+                <p><i class="fa fa-map-marker"></i> New Delhi, India</p>
+            </div>
+        </div>
+        
+        <!-- Navigation Tabs -->
+        <div class="profile-nav">
+            <button class="nav-btn active" onclick="showSection('profile')">My Profile</button>
+            <button class="nav-btn" onclick="showSection('orders')">My Orders</button>
+            <button class="nav-btn" onclick="showSection('addresses')">Addresses</button>
+            <button class="nav-btn" onclick="showSection('reviews')">My Reviews</button>
+            <button class="nav-btn" onclick="showSection('settings')">Settings</button>
+            <button class="nav-btn" onclick="logout()">Logout</button>
+        </div>
+        
+        <!-- Profile Section -->
+        <div class="profile-section active" id="profileSection">
+            <h2 class="section-title">Edit Profile</h2>
+            <form>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" class="form-control" id="firstName" value="Rajesh">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" class="form-control" id="lastName" value="Kumar">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" class="form-control" id="email" value="rajesh.kumar@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" class="form-control" id="phone" value="+91 98765 43210">
+                </div>
+                <div class="form-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" class="form-control" id="dob" value="1995-06-15">
+                </div>
+                <button type="submit" class="btn-save">Save Changes</button>
+            </form>
+        </div>
+        
+        <!-- Orders Section -->
+        <div class="profile-section" id="ordersSection">
+            <h2 class="section-title">My Orders</h2>
+            
+            <div class="order-card">
+                <div class="order-info">
+                    <h5>Order #ORD-2026-001</h5>
+                    <p style="margin-bottom: 5px;"><strong>Items:</strong> iPhone X, iPad Pro</p>
+                    <p style="margin-bottom: 5px;"><strong>Total:</strong> ₹99,999</p>
+                    <p style="margin-bottom: 5px;"><strong>Date:</strong> July 1, 2026</p>
+                </div>
+                <div>
+                    <span class="order-status status-delivered">Delivered</span>
+                </div>
+            </div>
+            
+            <div class="order-card">
+                <div class="order-info">
+                    <h5>Order #ORD-2026-002</h5>
+                    <p style="margin-bottom: 5px;"><strong>Items:</strong> AirPods Pro, Apple Watch</p>
+                    <p style="margin-bottom: 5px;"><strong>Total:</strong> ₹49,999</p>
+                    <p style="margin-bottom: 5px;"><strong>Date:</strong> June 28, 2026</p>
+                </div>
+                <div>
+                    <span class="order-status status-shipped">Shipped</span>
+                </div>
+            </div>
+            
+            <div class="order-card">
+                <div class="order-info">
+                    <h5>Order #ORD-2026-003</h5>
+                    <p style="margin-bottom: 5px;"><strong>Items:</strong> MacBook Pro</p>
+                    <p style="margin-bottom: 5px;"><strong>Total:</strong> ₹1,29,999</p>
+                    <p style="margin-bottom: 5px;"><strong>Date:</strong> June 20, 2026</p>
+                </div>
+                <div>
+                    <span class="order-status status-processing">Processing</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Addresses Section -->
+        <div class="profile-section" id="addressesSection">
+            <h2 class="section-title">Saved Addresses</h2>
+            
+            <div class="address-card">
+                <div class="address-default">Default</div>
+                <h5>Home</h5>
+                <p>
+                    123, MG Road<br>
+                    New Delhi, Delhi 110001<br>
+                    India<br>
+                    Phone: +91 98765 43210
+                </p>
+                <div class="address-actions">
+                    <button class="btn-small btn-edit" onclick="editAddress()">Edit</button>
+                    <button class="btn-small btn-delete" onclick="deleteAddress()">Delete</button>
+                </div>
+            </div>
+            
+            <div class="address-card">
+                <h5>Office</h5>
+                <p>
+                    456, Business Park<br>
+                    Gurgaon, Haryana 122001<br>
+                    India<br>
+                    Phone: +91 98765 43211
+                </p>
+                <div class="address-actions">
+                    <button class="btn-small btn-edit" onclick="editAddress()">Edit</button>
+                    <button class="btn-small btn-delete" onclick="deleteAddress()">Delete</button>
+                </div>
+            </div>
+            
+            <button class="btn-save" onclick="addAddress()">
+                <i class="fa fa-plus"></i> Add New Address
+            </button>
+        </div>
+        
+        <!-- Reviews Section -->
+        <div class="profile-section" id="reviewsSection">
+            <h2 class="section-title">My Reviews</h2>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <div>
+                        <div class="review-product">iPhone X</div>
+                        <div class="review-date">Reviewed on June 15, 2026</div>
+                    </div>
+                    <div class="review-rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <span style="color: #333; margin-left: 5px;"> 5 Stars</span>
+                    </div>
+                </div>
+                <div class="review-text">
+                    Excellent product! Great camera quality and smooth performance. Delivery was fast and packaging was excellent.
+                </div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-header">
+                    <div>
+                        <div class="review-product">MacBook Pro</div>
+                        <div class="review-date">Reviewed on June 10, 2026</div>
+                    </div>
+                    <div class="review-rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-o"></i>
+                        <span style="color: #333; margin-left: 5px;"> 4 Stars</span>
+                    </div>
+                </div>
+                <div class="review-text">
+                    Good product, but a bit pricey. Great build quality and performance. Highly recommended for professionals.
+                </div>
+            </div>
+        </div>
+        
+        <!-- Settings Section -->
+        <div class="profile-section" id="settingsSection">
+            <h2 class="section-title">Account Settings</h2>
+            
+            <div class="form-group">
+                <label for="currentPassword">Current Password</label>
+                <input type="password" class="form-control" id="currentPassword" placeholder="Enter current password">
+            </div>
+            
+            <div class="form-group">
+                <label for="newPassword">New Password</label>
+                <input type="password" class="form-control" id="newPassword" placeholder="Enter new password">
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm new password">
+            </div>
+            
+            <button class="btn-save" onclick="changePassword()">Change Password</button>
+            
+            <hr style="margin: 30px 0;">
+            
+            <h5>Email Preferences</h5>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="promoEmails" checked>
+                <label class="form-check-label" for="promoEmails">
+                    Receive promotional emails
+                </label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="orderUpdates" checked>
+                <label class="form-check-label" for="orderUpdates">
+                    Receive order updates via email
+                </label>
+            </div>
+            
+            <hr style="margin: 30px 0;">
+            
+            <h5 style="color: #ff6b6b;">Danger Zone</h5>
+            <p style="color: #999; margin-bottom: 20px;">Once you delete your account, there is no going back.</p>
+            <button class="btn-save" style="background: #ff6b6b;" onclick="deleteAccount()">Delete Account</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5>Company</h5>
+                    <p>ElectroHub - Your trusted electronics marketplace</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul style="list-style: none; padding: 0;">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Support</h5>
+                    <ul style="list-style: none; padding: 0;">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Follow Us</h5>
+                    <div style="display: flex; gap: 10px;">
+                        <a href="#"><i class="fa fa-facebook"></i></a>
+                        <a href="#"><i class="fa fa-twitter"></i></a>
+                        <a href="#"><i class="fa fa-instagram"></i></a>
+                        <a href="#"><i class="fa fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr style="background: rgba(255,255,255,0.2); margin: 20px 0;">
+            <div style="text-align: center; color: #ccc;">
+                <p>&copy; 2026 ElectroHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/navbar.js"></script>
+    
+    <script>
+        // Access Protection
+        if (!auth.isAuthenticated()) {
+            alert('Please login to access your profile dashboard.');
+            window.location.href = 'login.html';
+        }
+
+        // Load profile details
+        function populateProfile() {
+            const user = auth.getCurrentUser();
+            if (!user) return;
+
+            // Header info
+            const profileHeaderName = document.querySelector('.profile-info h1');
+            const profileHeaderEmail = document.querySelector('.profile-info p:nth-child(2)');
+            const profileHeaderPhone = document.querySelector('.profile-info p:nth-child(3)');
+            
+            if (profileHeaderName) profileHeaderName.textContent = user.name || 'Valued Customer';
+            if (profileHeaderEmail) profileHeaderEmail.innerHTML = `<i class="fa fa-envelope"></i> ${user.email}`;
+            if (profileHeaderPhone) profileHeaderPhone.innerHTML = `<i class="fa fa-phone"></i> ${user.phone || '+91 98765 43210'}`;
+
+            // Form inputs
+            const first = user.name ? user.name.split(' ')[0] : '';
+            const last = user.name ? user.name.split(' ').slice(1).join(' ') : '';
+            
+            document.getElementById('firstName').value = first;
+            document.getElementById('lastName').value = last;
+            document.getElementById('email').value = user.email;
+            document.getElementById('phone').value = user.phone || '';
+            document.getElementById('dob').value = user.dob || '';
+        }
+
+        // Update profile details
+        document.querySelector('#profileSection form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const first = document.getElementById('firstName').value;
+            const last = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const dob = document.getElementById('dob').value;
+
+            const result = await auth.updateProfile({
+                name: first + ' ' + last,
+                email: email,
+                phone: phone,
+                dob: dob
+            });
+
+            if (result.success) {
+                alert('Profile updated successfully!');
+                populateProfile();
+                if (typeof updateNavbar === 'function') updateNavbar();
+            } else {
+                alert('Update failed: ' + result.error);
+            }
+        });
+
+        // Display Orders history
+        async function renderOrders() {
+            const ordersSection = document.getElementById('ordersSection');
+            if (!ordersSection) return;
+
+            let html = `<h2 class="section-title">My Orders</h2>`;
+            
+            try {
+                const response = await fetch(`${window.location.protocol === 'file:' ? 'http://localhost:5000' : ''}/api/orders`, {
+                    headers: {
+                        'Authorization': `Bearer ${auth.token}`
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Could not retrieve orders');
+                }
+
+                const orders = await response.json();
+
+                if (orders.length === 0) {
+                    html += `
+                        <div style="text-align: center; padding: 40px; color: #999;">
+                            <i class="fa fa-shopping-bag" style="font-size: 40px; margin-bottom: 15px; color: #ccc;"></i>
+                            <p>No orders placed yet.</p>
+                            <a href="index.html" class="btn btn-primary btn-sm" style="background: #667eea; border: none;">Shop Now</a>
+                        </div>
+                    `;
+                } else {
+                    orders.forEach(order => {
+                        const itemsText = order.items.map(i => `${i.productName} (x${i.quantity})`).join(', ');
+                        const dateText = new Date(order.createdAt).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+                        
+                        html += `
+                            <div class="order-card" style="border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                                <div class="order-info">
+                                    <h5 style="font-weight: 700; color: #333; margin-bottom: 8px;">Order #${order.orderNumber}</h5>
+                                    <p style="margin-bottom: 5px; font-size: 14px; color: #555;"><strong>Items:</strong> ${itemsText}</p>
+                                    <p style="margin-bottom: 5px; font-size: 14px; color: #555;"><strong>Total:</strong> ₹${order.total.toLocaleString()}</p>
+                                    <p style="margin-bottom: 0; font-size: 14px; color: #999;"><strong>Date:</strong> ${dateText}</p>
+                                </div>
+                                <div>
+                                    <span class="order-status status-delivered" style="background: #cfe2ff; color: #084298; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase;">${order.status}</span>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+            } catch (err) {
+                console.warn('Backend orders fetch failed, trying local backup:', err);
+                const orders = JSON.parse(localStorage.getItem('orders')) || [];
+                
+                if (orders.length === 0) {
+                    html += `
+                        <div style="text-align: center; padding: 40px; color: #999;">
+                            <i class="fa fa-shopping-bag" style="font-size: 40px; margin-bottom: 15px; color: #ccc;"></i>
+                            <p>No orders placed yet.</p>
+                            <a href="index.html" class="btn btn-primary btn-sm" style="background: #667eea; border: none;">Shop Now</a>
+                        </div>
+                    `;
+                } else {
+                    orders.forEach(order => {
+                        const itemsText = order.items.map(i => `${i.name} (x${i.quantity})`).join(', ');
+                        const dateText = new Date(order.createdAt).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+                        
+                        html += `
+                            <div class="order-card" style="border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                                <div class="order-info">
+                                    <h5 style="font-weight: 700; color: #333; margin-bottom: 8px;">Order #${order.orderId}</h5>
+                                    <p style="margin-bottom: 5px; font-size: 14px; color: #555;"><strong>Items:</strong> ${itemsText}</p>
+                                    <p style="margin-bottom: 5px; font-size: 14px; color: #555;"><strong>Total:</strong> ₹${order.total.toLocaleString()}</p>
+                                    <p style="margin-bottom: 0; font-size: 14px; color: #999;"><strong>Date:</strong> ${dateText}</p>
+                                </div>
+                                <div>
+                                    <span class="order-status status-delivered" style="background: #cfe2ff; color: #084298; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">Processing</span>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+            }
+            ordersSection.innerHTML = html;
+        }
+
+        function showSection(sectionName) {
+            document.querySelectorAll('.profile-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            const section = document.getElementById(sectionName + 'Section');
+            if(section) {
+                section.classList.add('active');
+            }
+            
+            const clickedBtn = Array.from(document.querySelectorAll('.nav-btn')).find(btn => 
+                btn.getAttribute('onclick').includes(sectionName)
+            );
+            if (clickedBtn) {
+                clickedBtn.classList.add('active');
+            }
+        }
+        
+        function logout() {
+            if(confirm('Are you sure you want to logout?')) {
+                auth.logout();
+                alert('Logged out successfully');
+                window.location.href = 'index.html';
+            }
+        }
+
+        function editAddress() {
+            alert('Address editing coming soon!');
+        }
+        
+        function deleteAddress() {
+            alert('Address deletion coming soon!');
+        }
+        
+        function addAddress() {
+            alert('Add address functionality coming soon!');
+        }
+        
+        function changePassword() {
+            const current = document.getElementById('currentPassword').value;
+            const newPass = document.getElementById('newPassword').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+            
+            if(!current || !newPass || !confirmPass) {
+                alert('Please fill all password fields');
+                return;
+            }
+            
+            if(newPass !== confirmPass) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            auth.changePassword(current, newPass).then(res => {
+                if (res.success) {
+                    alert('Password changed successfully!');
+                    document.getElementById('currentPassword').value = '';
+                    document.getElementById('newPassword').value = '';
+                    document.getElementById('confirmPassword').value = '';
+                } else {
+                    alert('Error: ' + res.error);
+                }
+            });
+        }
+        
+        function deleteAccount() {
+            if(confirm('Are you sure? This action cannot be undone!')) {
+                const conf = prompt('Type "DELETE" to confirm account deletion:');
+                if(conf === 'DELETE') {
+                    const user = auth.getCurrentUser();
+                    const users = JSON.parse(localStorage.getItem('users')) || {};
+                    if(user && users[user.email]) {
+                        delete users[user.email];
+                        localStorage.setItem('users', JSON.stringify(users));
+                    }
+                    auth.logout();
+                    alert('Account deleted successfully.');
+                    window.location.href = 'index.html';
+                }
+            }
+        }
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', () => {
+            populateProfile();
+            renderOrders();
+        });
+    </script>
+</body>
+</html>

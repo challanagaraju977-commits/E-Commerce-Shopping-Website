@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+body, html {
+    height: 100%;
+}
+
+body {
+    background: #0a0e1a;
+    color: #f8fafc;
+    font-family: "Outfit", sans-serif;
+}
+
+input {
+    border-bottom: solid 2px rgba(255, 255, 255, 0.1) !important;
+}
+
+form {
+    padding: 0;
+    margin: 0;
+    display: inline;
+}
+
+img {
+    vertical-align: inherit;
+}
+
+a, a:focus {
+    color: #6366f1;
+    transition: all 0.2s ease;
+}
+
+a:hover, a:active {
+    color: #a855f7;
+    text-decoration: none;
+}
+
+a:focus, a:active,
+.btn:active:focus,
+.btn:focus,
+button:focus,
+button:active {
+    outline: none;
+}
+
+p {
+    line-height: 1.8;
+}
+
+h1, h3 {
+    color: #f8fafc;
+    font-family: "Outfit", sans-serif;
+}
+
+/* Helpers Classes */
+.oxyy-login-register .text-2 {
+    font-size: 14px !important;
+}
+.oxyy-login-register .text-9 {
+    font-size: 36px !important;
+    font-weight: 700 !important;
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.oxyy-login-register .text-13 {
+    font-size: 3.25rem !important;
+    font-weight: 800 !important;
+    background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+@media (max-width: 1200px) {
+    .oxyy-login-register .text-13 {
+        font-size: calc(1.45rem + 2.4vw) !important;
+    }
+}
+.oxyy-login-register .text-13 {
+    line-height: 1.3;
+}
+
+.oxyy-login-register .font-weight-300 {
+    font-weight: 300 !important;
+}
+.oxyy-login-register .font-weight-400 {
+    font-weight: 400 !important;
+}
+
+.oxyy-login-register hr {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Layouts */
+#main-wrapper.oxyy-login-register {
+    background: #0a0e1a;
+}
+
+@media (min-width: 1200px) {
+    .oxyy-login-register .container {
+        max-width: 1170px !important;
+    }
+}
+
+/* Elements */
+.oxyy-login-register .bg-dark {
+    background-color: #0f172a !important; /* Slate slate */
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.oxyy-login-register .bg-light {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* Form */
+.oxyy-login-register .form-control {
+    background-color: rgba(255, 255, 255, 0.04) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    font-size: 15px;
+    color: #f8fafc !important;
+    border-radius: 6px;
+    transition: all 0.3s;
+}
+
+.oxyy-login-register .form-control:not(.form-control-sm) {
+    padding: .810rem .96rem;
+    height: inherit;
+}
+
+.oxyy-login-register .form-control:focus {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 0 8px rgba(99, 102, 241, 0.4) !important;
+    border-color: #6366f1 !important;
+}
+
+.oxyy-login-register .form-control::-webkit-input-placeholder {
+    color: #64748b;
+}
+
+.oxyy-login-register .form-control:-moz-placeholder {
+    color: #64748b;
+}
+
+.oxyy-login-register .form-control::-moz-placeholder {
+    color: #64748b;
+}
+
+.oxyy-login-register .form-control:-ms-input-placeholder {
+    color: #64748b;
+}
+
+/* Button override */
+.oxyy-login-register .btn-dark {
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%) !important;
+    border: none !important;
+    color: white !important;
+    padding: 0.8rem 2.6rem;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3) !important;
+}
+
+.oxyy-login-register .btn-dark:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(99, 102, 241, 0.5) !important;
+    background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%) !important;
+}
+
+.oxyy-login-register .btn-link {
+    color: #6366f1 !important;
+}
+.oxyy-login-register .btn-link:hover {
+    color: #a855f7 !important;
+}
+
+.oxyy-login-register .custom-control-label::before {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.oxyy-login-register .custom-control-input:checked ~ .custom-control-label::before {
+    background-color: #6366f1;
+    border-color: #6366f1;
+}
+
+.text-muted {
+    color: #94a3b8 !important;
+}

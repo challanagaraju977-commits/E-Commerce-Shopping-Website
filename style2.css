@@ -1,0 +1,125 @@
+/* style2.css - Products Page overrides */
+
+body {
+    background-color: var(--bg-primary, #0a0e1a);
+    color: var(--text-primary, #f8fafc);
+}
+
+.navbar {
+    background-color: rgba(15, 22, 36, 0.8) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Alert info */
+.alert-info {
+    color: #f8fafc;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(168, 85, 247, 0.2) 100%);
+    border: 1px solid rgba(99, 102, 241, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.alert-info p {
+    text-align: center;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Carousel Images */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: #6366f1;
+    border-radius: 50%;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(99, 102, 241, 0.5);
+    background-size: 50%;
+}
+
+.carousel-control-prev-icon:hover,
+.carousel-control-next-icon:hover {
+    background-color: #a855f7;
+    box-shadow: 0 4px 10px rgba(168, 85, 247, 0.5);
+}
+
+/* Select dropdown & inputs */
+.custom-select {
+    width: auto;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    padding: 8px 12px;
+}
+
+.custom-select:focus {
+    background-color: #0f172a;
+    color: #f8fafc;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+}
+
+/* Add to cart button */
+.add-to-cart button {
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 10px 24px;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.add-to-cart button:hover {
+    background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+}
+
+/* Tabs styles */
+.nav-tabs {
+    border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+}
+
+.nav-tabs .nav-link {
+    color: #94a3b8;
+    border: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-tabs .nav-link.active {
+    color: #6366f1 !important;
+    background-color: transparent !important;
+    border-bottom: 2px solid #6366f1;
+}
+
+.tab-content {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 0 0 8px 8px;
+    padding: 20px;
+    margin-top: -1px;
+}
+
+/* Similar Items images styling */
+.col-3 img {
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.col-3 img:hover {
+    transform: scale(1.04);
+    border-color: #6366f1;
+}
+
+/* Footer layout override */
+.my-footer {
+    background: #0f172a;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    color: #94a3b8;
+    padding: 20px 0;
+    text-align: center;
+}

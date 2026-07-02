@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>ElectroHub - My Wishlist</title>
+    <style>
+        .wishlist-container {
+            padding: 40px 0;
+            min-height: calc(100vh - 200px);
+        }
+        
+        .wishlist-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--accent-primary, #6366f1);
+        }
+        
+        .wishlist-header h1 {
+            color: var(--text-primary, #f8fafc);
+            margin: 0;
+            font-weight: 700;
+        }
+        
+        .wishlist-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .wishlist-item {
+            background: var(--card-bg, rgba(255, 255, 255, 0.03));
+            border: 1px solid var(--card-border, rgba(255, 255, 255, 0.08));
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: var(--shadow-premium, 0 10px 30px rgba(0, 0, 0, 0.4));
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.3s;
+        }
+        
+        .wishlist-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary, #6366f1);
+        }
+        
+        .wishlist-item-image {
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .wishlist-item-image img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+        
+        .wishlist-item-details {
+            flex: 1;
+        }
+        
+        .wishlist-item-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary, #f8fafc);
+            margin-bottom: 10px;
+        }
+        
+        .wishlist-item-price {
+            font-size: 20px;
+            color: var(--accent-primary, #6366f1);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .wishlist-item-rating {
+            margin-bottom: 10px;
+        }
+        
+        .wishlist-item-rating .fa-star {
+            color: var(--warning, #eab308);
+            margin-right: 2px;
+        }
+        .wishlist-item-rating .fa-star-o {
+            color: rgba(255, 255, 255, 0.2);
+            margin-right: 2px;
+        }
+        
+        .wishlist-item-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .btn-add-cart {
+            background: var(--accent-gradient, linear-gradient(135deg, #6366f1 0%, #a855f7 100%));
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-add-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+        }
+        
+        .btn-remove {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-remove:hover {
+            background: #ef4444;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .wishlist-empty {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .wishlist-empty i {
+            font-size: 60px;
+            color: #475569;
+            margin-bottom: 20px;
+        }
+        
+        .wishlist-empty p {
+            color: var(--text-secondary, #94a3b8);
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        
+        .btn-continue-shopping {
+            background: var(--accent-gradient, linear-gradient(135deg, #6366f1 0%, #a855f7 100%));
+            color: white;
+            padding: 12px 30px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        
+        .btn-continue-shopping:hover {
+            transform: translateY(-2px);
+            color: white;
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+        }
+        
+        .price-alert {
+            background: rgba(99, 102, 241, 0.15);
+            padding: 10px;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 6px;
+            font-size: 13px;
+            color: #818cf8;
+            margin-top: 10px;
+        }
+        
+        .wishlist-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-secondary, #94a3b8);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover {
+            border-color: rgba(99, 102, 241, 0.5);
+            color: var(--text-primary, #f8fafc);
+        }
+        
+        .filter-btn.active {
+            background: var(--accent-gradient, linear-gradient(135deg, #6366f1 0%, #a855f7 100%));
+            color: white;
+            border-color: transparent;
+        }
+        
+        .wishlist-stats {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 25px;
+            background: var(--card-bg, rgba(255, 255, 255, 0.03));
+            border: 1px solid var(--card-border, rgba(255, 255, 255, 0.08));
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 12px;
+        }
+        
+        .stat-item {
+            text-align: left;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--accent-primary, #6366f1);
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary, #94a3b8);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 3px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">
+                    <img src="images/logo.png" style="height:60px;" alt="logo">
+                </div>
+                <nav>
+                    <ul id="menu-items">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index2.html">Products</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="wishlist.html" style="color: #667eea;">Wishlist</a></li>
+                    </ul>
+                </nav>
+                <img src="images/cart.png" alt="cart" width="30px" height="30px" class="cart-img">
+                <img src="images/menu.png" alt="menu" width="30px" height="30px" class="menu-icon">
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishlist Content -->
+    <div class="small-container wishlist-container">
+        <div class="wishlist-header">
+            <h1>
+                <i class="fa fa-heart" style="margin-right: 10px;"></i> My Wishlist
+            </h1>
+            <div class="wishlist-actions">
+                <button class="btn btn-primary" onclick="shareWishlist()">
+                    <i class="fa fa-share"></i> Share
+                </button>
+                <button class="btn btn-secondary" onclick="clearWishlist()">
+                    <i class="fa fa-trash"></i> Clear
+                </button>
+            </div>
+        </div>
+        
+        <!-- Stats -->
+        <div class="wishlist-stats" id="wishlistStats">
+            <div class="stat-item">
+                <div class="stat-number" id="totalItems">0</div>
+                <div class="stat-label">Items</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="totalValue">₹0</div>
+                <div class="stat-label">Total Value</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="priceDropped">0</div>
+                <div class="stat-label">Price Drops</div>
+            </div>
+        </div>
+        
+        <!-- Filters -->
+        <div class="wishlist-filters">
+            <button class="filter-btn active" onclick="filterWishlist('all', this)">All Items</button>
+            <button class="filter-btn" onclick="filterWishlist('low-price', this)">Low to High</button>
+            <button class="filter-btn" onclick="filterWishlist('high-price', this)">High to Low</button>
+            <button class="filter-btn" onclick="filterWishlist('price-drop', this)">Price Drops</button>
+        </div>
+        
+        <!-- Wishlist Items -->
+        <div id="wishlistItems">
+            <!-- Sample Wishlist Item -->
+            <div class="wishlist-item">
+                <div class="wishlist-item-image">
+                    <img src="images/iphonex-phone.jpg" alt="iPhone X">
+                </div>
+                <div class="wishlist-item-details">
+                    <div class="wishlist-item-name">iPhone X</div>
+                    <div class="wishlist-item-price">₹49,999</div>
+                    <div class="wishlist-item-rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-o"></i>
+                        <span style="color: #999; margin-left: 5px;">(243 reviews)</span>
+                    </div>
+                    <div class="price-alert">
+                        <i class="fa fa-info-circle"></i> Price dropped from ₹52,999 to ₹49,999
+                    </div>
+                    <div class="wishlist-item-actions">
+                        <button class="btn-add-cart" onclick="addToCart(this)">
+                            <i class="fa fa-shopping-cart"></i> Add to Cart
+                        </button>
+                        <button class="btn-remove" onclick="removeFromWishlist(this)">
+                            <i class="fa fa-trash"></i> Remove
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sample Wishlist Item 2 -->
+            <div class="wishlist-item">
+                <div class="wishlist-item-image">
+                    <img src="images/ps4-gaming.jpg" alt="Xbox Console">
+                </div>
+                <div class="wishlist-item-details">
+                    <div class="wishlist-item-name">Xbox Series X</div>
+                    <div class="wishlist-item-price">₹49,990</div>
+                    <div class="wishlist-item-rating">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-o"></i>
+                        <span style="color: #999; margin-left: 5px;">(156 reviews)</span>
+                    </div>
+                    <div class="wishlist-item-actions">
+                        <button class="btn-add-cart" onclick="addToCart(this)">
+                            <i class="fa fa-shopping-cart"></i> Add to Cart
+                        </button>
+                        <button class="btn-remove" onclick="removeFromWishlist(this)">
+                            <i class="fa fa-trash"></i> Remove
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Empty Wishlist -->
+        <div class="wishlist-empty" id="emptyWishlist" style="display: none;">
+            <i class="fa fa-heart-o"></i>
+            <p>Your wishlist is empty</p>
+            <a href="index2.html" class="btn-continue-shopping">Continue Shopping</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5>Company</h5>
+                    <p>ElectroHub - Your trusted electronics marketplace</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul style="list-style: none; padding: 0;">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Support</h5>
+                    <ul style="list-style: none; padding: 0;">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Follow Us</h5>
+                    <div style="display: flex; gap: 10px;">
+                        <a href="#"><i class="fa fa-facebook"></i></a>
+                        <a href="#"><i class="fa fa-twitter"></i></a>
+                        <a href="#"><i class="fa fa-instagram"></i></a>
+                        <a href="#"><i class="fa fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr style="background: rgba(255,255,255,0.2); margin: 20px 0;">
+            <div style="text-align: center; color: #ccc;">
+                <p>&copy; 2026 ElectroHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/navbar.js"></script>
+    
+    <script>
+        // Seed mock items if wishlist is empty
+        if (wishlist.getWishlistCount() === 0) {
+            wishlist.addToWishlist({
+                id: 'prod_iphone_x',
+                name: 'iPhone X',
+                price: 49999,
+                originalPrice: 52999,
+                image: 'images/iphonex-phone.jpg',
+                rating: 4,
+                reviews: 243
+            });
+            wishlist.addToWishlist({
+                id: 'prod_xbox_series_x',
+                name: 'Xbox Series X',
+                price: 49990,
+                originalPrice: 49990,
+                image: 'images/ps4-gaming.jpg',
+                rating: 4,
+                reviews: 156
+            });
+        }
+
+        function renderWishlist(items = wishlist.getWishlist()) {
+            const container = document.getElementById('wishlistItems');
+            if(!container) return;
+
+            if(items.length === 0) {
+                container.style.display = 'none';
+                document.getElementById('emptyWishlist').style.display = 'block';
+                document.getElementById('wishlistStats').style.display = 'none';
+                return;
+            }
+
+            container.style.display = 'block';
+            document.getElementById('emptyWishlist').style.display = 'none';
+            document.getElementById('wishlistStats').style.display = 'flex';
+
+            let html = '';
+            items.forEach(item => {
+                const hasPriceDrop = item.originalPrice && item.originalPrice > item.price;
+                const priceDropAlert = hasPriceDrop ? `
+                    <div class="price-alert">
+                        <i class="fa fa-info-circle"></i> Price dropped from ₹${item.originalPrice.toLocaleString()} to ₹${item.price.toLocaleString()}
+                    </div>
+                ` : '';
+
+                const rating = item.rating || 4;
+                let starsHtml = '';
+                for(let i = 1; i <= 5; i++) {
+                    if(i <= rating) {
+                        starsHtml += '<i class="fa fa-star"></i>';
+                    } else {
+                        starsHtml += '<i class="fa fa-star-o"></i>';
+                    }
+                }
+
+                html += `
+                    <div class="wishlist-item" data-id="${item.id}">
+                        <div class="wishlist-item-image">
+                            <img src="${item.image || 'images/product.jpg'}" alt="${item.name}">
+                        </div>
+                        <div class="wishlist-item-details">
+                            <div class="wishlist-item-name">${item.name}</div>
+                            <div class="wishlist-item-price">₹${item.price.toLocaleString()}</div>
+                            <div class="wishlist-item-rating">
+                                ${starsHtml}
+                                <span style="color: #999; margin-left: 5px;">(${item.reviews || 120} reviews)</span>
+                            </div>
+                            ${priceDropAlert}
+                            <div class="wishlist-item-actions">
+                                <button class="btn-add-cart" onclick="addToCart('${item.id}')">
+                                    <i class="fa fa-shopping-cart"></i> Add to Cart
+                                </button>
+                                <button class="btn-remove" onclick="removeFromWishlist('${item.id}')">
+                                    <i class="fa fa-trash"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+            
+            // Update stats
+            const stats = wishlist.getAnalytics();
+            document.getElementById('totalItems').textContent = stats.totalItems;
+            document.getElementById('totalValue').textContent = '₹' + stats.totalValue.toLocaleString();
+            document.getElementById('priceDropped').textContent = stats.priceDropCount;
+        }
+
+        function addToCart(productId) {
+            const product = wishlist.getWishlist().find(item => item.id === productId);
+            if (product) {
+                cart.addToCart(product, 1);
+                wishlist.removeFromWishlist(productId);
+                alert(`Moved "${product.name}" to cart!`);
+                renderWishlist();
+                if (typeof updateNavbar === 'function') updateNavbar();
+            }
+        }
+        
+        function removeFromWishlist(productId) {
+            wishlist.removeFromWishlist(productId);
+            renderWishlist();
+            if (typeof updateNavbar === 'function') updateNavbar();
+        }
+        
+        function shareWishlist() {
+            const url = wishlist.shareWishlist();
+            alert('Your shareable wishlist link is:\n\n' + url);
+        }
+        
+        function clearWishlist() {
+            if(confirm('Are you sure you want to clear your entire wishlist?')) {
+                wishlist.clearWishlist();
+                renderWishlist();
+                if (typeof updateNavbar === 'function') updateNavbar();
+            }
+        }
+        
+        function filterWishlist(filter, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            if(btn) {
+                btn.classList.add('active');
+            }
+            
+            let items = [...wishlist.getWishlist()];
+            if(filter === 'low-price') {
+                items.sort((a, b) => a.price - b.price);
+            } else if(filter === 'high-price') {
+                items.sort((a, b) => b.price - a.price);
+            } else if(filter === 'price-drop') {
+                items = items.filter(item => item.originalPrice && item.originalPrice > item.price);
+            }
+            
+            renderWishlist(items);
+        }
+        
+        // Initialize render
+        document.addEventListener('DOMContentLoaded', () => {
+            renderWishlist();
+        });
+    </script>
+</body>
+</html>
