@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: electrohub-ecommerce
+    env: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm run seed && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_STORAGE
+        value: ./data/electrohub.sqlite
