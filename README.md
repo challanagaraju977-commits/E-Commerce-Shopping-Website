@@ -397,8 +397,8 @@ Open Source - Feel free to use for college projects and learning
 
 For any queries or assistance:
 
-- Email: vatshayan007@gmail.com
-- WhatsApp: +91 9310631437
+- Email: challanagaraju977@gmail.com
+- WhatsApp: +91 97041 09656
 - Website: https://www.finalproject.in/
 
 ---
